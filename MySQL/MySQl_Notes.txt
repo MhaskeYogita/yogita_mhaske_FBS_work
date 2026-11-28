@@ -1,0 +1,168 @@
+create database sep_oct_2026
+show databases;
+
+
+//for activate the database -
+use sept_oct_2026;
+
+
+create table employee
+(
+id int, name varchar(25), 
+salary decimal(7,2), 
+age int, gender char(3), 
+email varchar(50), city varchar(20),
+joining_date date);
+
+//to see the table-
+show tables;
+
+
+//To see table structure-
+desc employee;
+
+
+//to add another column-[add last]
+alter table employee
+add column mob_no varchar(12);
+
+
+//add column at specific position
+alter table employee
+add column mob_no varchar(12) after name;
+
+//add column at first position
+alter table employee
+add column mob_no varchar(12) first;
+
+
+//to remove and the column-
+alter table employee
+drop column demo2;
+
+
+// to add primary key-
+alter table employee
+add primary key(id);
+
+
+//to add default values-
+alter table employee
+modify column salary decimal(7,2) default 18000;
+
+//check con-
+alter table employee
+modify column age int check (age>=18);
+
+
+//to see table information or defination-
+show create table employee;
+
+//to add unique value-
+alter table employee
+modify column email varchar(50) unique;
+
+
+//if column is not null-
+alter table employee
+modify column joining_date date not null;
+
+
+create table department
+(dept_id int primary key, 
+dept_name varchar(20) not null,
+dept_loc varchar(20));
+
+//for see the tables:-
+show tables;
+
+
+//for add dept_id in employee:-
+alter table employee
+add column dept_id int;
+ 
+
+
+//for add foreign key-
+alter table employee
+add foreign key (dept_id)
+references department (dept_id);
+
+
+//How to remove the constraints:-
+//first we remove check constraints:
+alter table employee
+drop constraint employee_chk_1;
+
+
+//to remove foreign key:
+alter table employee
+drop constraint employee_ibfk_1;
+
+//to remove primary key;
+alter table employee
+drop primary key;
+
+//to remove not null:-
+alter table employee
+modify column joining_date date;
+
+//to remove default:-
+alter table employee
+modify column salary decimal(7,2)
+
+// to remove table:-
+drop table tablename;
+
+//to remove database:-
+drop database databaseName;
+
+//for rename the table name
+rename table old_table to new_table_name
+rename table deparment to department;
+
+
+
+
+//For insert a record:
+[first insert into department table karn aapn FK mahun use keli  ahe in employee table madhe]
+insert into department values
+(1, "IT", "Pune"),
+(2, "HR", "Mumbai"),
+(3, "Finance", "Nashik"),
+(4, "Marketing", "Nagpur"),
+(5, "Sales", "Kolhapur");
+
+insert into employee values
+(1, "Rahul", 35000, 24, "M", "rahul@gmail.com", "Pune", "2023-01-15", 1),
+(2, "Priya", 42000, 26, "F", "priya@gmail.com", "Mumbai", "2022-06-10", 2),
+(3, "Amit", 30000, 23, "M", "amit@gmail.com", "Nashik", "2024-02-20", 3),
+(4, "Sneha", 50000, 28, "F", "sneha@gmail.com", "Pune", "2021-08-12", 4),
+(5, "Rohan", 38000, 25, "M", "rohan@gmail.com", "Nagpur", "2023-11-05", 5),
+(6, "Pooja", 45000, 27, "F", "pooja@gmail.com", "Mumbai", "2022-03-18", 1),
+(7, "Akash", 32000, 22, "M", "akash@gmail.com", "Kolhapur", "2024-05-01", 2),
+(8, "Neha", 55000, 29, "F", "neha@gmail.com", "Pune", "2020-09-25", 3),
+(9, "Karan", 40000, 26, "M", "karan@gmail.com", "Satara", "2023-04-14", 4),
+(10, "Anjali", 48000, 25, "F", "anjali@gmail.com", "Nashik", "2022-12-01", 5);
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
