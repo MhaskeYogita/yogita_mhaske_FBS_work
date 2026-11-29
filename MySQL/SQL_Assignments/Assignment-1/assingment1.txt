@@ -64,29 +64,25 @@ Ans:->
       max_salary decimal(7,2) default null);
 
 
-Q7.] Create departments Table (Composite Primary Key)
+Q7.] Create departments Table (Primary Key)
      Create Department table with following structure:
 
      Field Name         Type        Null       Key
-     department_id   DECIMAL(4,0)    NO        PRI
+     department_id       INT         NO        PRI
      department_name VARCHAR(30)     NO
-     manager_id      DECIMAL(6,0)    NO        PRI
      location_id     DECIMAL(4,0)    YES
 
-     Composite Primary Key: (department_id, manager_id)
+      Primary Key: (department_id)
 Ans:->
-     create table department
-     (department_id decimal(4,0)  not null,
-      department_name varchar(20) not null,
-      manager_id decimal(6,0)  not null,
-      location_id decimal(4,0), 
-      primary key(department_id,manager_id));
+     create table departments
+     (department_id int primary key not null,
+      department_name varchar(30) not null,
+      location_id decimal(4,0));
+
 
 
 Q8.] Create employees Table with Normal Foreign Key
      Write an SQL query to create a table named employees including columns:
-     employee_id, first_name, last_name, email, phone_number, hire_date, job_id,
-     salary, commission, manager_id and department_id.
 
      Column Name     Data Type
      employee_id     INT
@@ -98,7 +94,6 @@ Q8.] Create employees Table with Normal Foreign Key
      job_id          INT
      salary          DECIMAL(10,2)
      commission      DECIMAL(10,2)
-     manager_id      INT
      department_id   INT
 
      Apply constraints:
@@ -106,39 +101,27 @@ Q8.] Create employees Table with Normal Foreign Key
      - department_id must be a Foreign Key referencing departments(department_id)
 Ans:-> 
        create table employee
-       (employee_id int,first_name varchar(50),
+       (employee_id int primary key,first_name varchar(50),
        last_name varchar(50),email varchar(100),
        phone_number varchar(20),hire_date date,
        job_id int,salary decimal(10,2),
-       commission decimal(10,2),manager_id int,department_id decimal(4,0),
-       foreign key(department_id) references department (department_id));
+       commission decimal(10,2),department_id int,
+       foreign key(department_id) references departments (department_id));
+       [NOTE]-the departments table already been created in Q7.
 
 
-Q9.] Composite Foreign Key Implementation
-     Step 1: Create department_managers Table
-     Create a table named department_managers with following structure:
-
-     Field Name      Data Type      Null    Key
-     department_id   DECIMAL(4,0)    NO     PRI
-     manager_id      DECIMAL(6,0)    NO     PRI
-     manager_name    VARCHAR(50)     NO
-
-     Composite Primary Key: (department_id, manager_id)
-     Step 2: Apply Composite Foreign Key in employees Table
-     Alter the employees table so that the combination (department_id, manager_id)
-     must exist in department_managers(department_id, manager_id).
+Q9.] Add CHECK Constraint Using ALTER TABLE
+     Alter the existing employees table and apply the following constraint:
+     • The salary column must contain a value greater than 0.
+     Write an SQL query to add this CHECK constraint to the existing table.
+     After applying the constraint, display the structure of the employees table.
 Ans:->
-     step1:
-     create table department_managers
-     (department_id decimal(4,0),
-      manager_id decimal(6,0),
-      manager_name varchar(50),
-      primary key(department_id,manager_id));
-     
-     step2:
      alter table employee
-     add foreign key(department_id,manager_id) references department_managers(department_id,manager_id);
+     modify column salary decimal(10,2) check(salary > 0);
 
+
+     desc employee;
+     show create table employee;
 
 
 
