@@ -1,0 +1,128 @@
+Employee3 Table:
+      create table Employees3
+      (emp_id int primary key,First_name varchar(30),Last_name varchar(30),job_id int, salary decimal(10,2),
+      manager_id int,dept_id int,email varchar(50),commission_pct decimal(4,2),
+      foreign key(job_id) references Jobs3(job_id),
+      foreign key(dept_id) references Department3(dept_id));
+
+
+Department3 Table:
+       create table Department3
+       (dept_id int primary key,dept_name varchar(50),
+        manager_id int,location_id int );
+
+
+Jobs3 Table:
+      create table Jobs3
+      (job_id int primary key,job_title varchar(50),
+       min_salary int,max_salary int);
+
+
+
+Q1) Write an SQL query to insert the above employee records into the EMPLOYEES table.
+Ans:-
+    insert into Employees3 
+    values(100, 'Steven', 'King', 1, 24000, 200, 10, 'SKING.com', 0.10),
+           (101, 'Neena', 'Kochhar', 2, 17000, 200, 10, 'NKOCHHAR.com', 0.15),
+           (102, 'Lex', 'De Haan', 2, 17000, 200, 10, 'LDEHAAN.com', 0.20),
+           (103, 'Alexander', 'Hunold', 3, 9000, 103, 60, 'AHUNOLD.com', 0.10),
+           (104, 'Bruce', 'Ernst', 3, 6000, 103, 60, 'BERNST.com', 0.15),
+           (105, 'David', 'Austin', 3, 4800, 103, 60, 'DAUSTIN.com', 0.10),
+           (106, 'Valli', 'Pataballa', 3, 4800, 103, 60, 'VPATABAL.com', 0.20),
+           (107, 'Diana', 'Lorentz', 3, 4200, 114, 30, 'DLORENTZ.com', 0.10),
+           (108, 'Nancy', 'Greenberg', 4, 12000, 145, 80, 'NGREENBE.com', 0.15),
+           (109, 'Daniel', 'Faviet', 4, 9000, 145, 80, 'DFAVIET.com', 0.20);
+     
+
+Q2) Write a single SQL INSERT statement to insert at least 3 department records into the DEPARTMENTS table.
+Ans:-
+      insert into Department3
+      values(10,'Administration',200,1700),
+            (20,'Marketing',201,1800),
+            (30,'Purchasing',114,1700),
+            (60,'IT',103,1400),
+            (80,'Sales',145,2500);
+            
+
+
+Q3) Write an SQL query to insert one new job record into the JOBS table ensuring duplicate job_id is not allowed.
+Ans:-
+     insert into Jobs3
+     values(1,'President',20000,40000),
+           (2,'Administration Vice President',15000,30000),
+           (3,'Programmer',4000,10000),
+           (4,'Sales Manager',10000,20000);
+
+
+Q4) write an SQL query to increment the salary of each employee by 10%.
+Ans:-
+
+
+
+
+
+
+
+Q5) Write an SQL query to set EMAIL='not available' for employees whose department_id is 80 and commission_pct is less than 0.20.
+Ans:-
+     update employees3
+     set email="not available"
+     where dept_id=80 and commission_pct<0.20;
+    
+
+Q6) Write an SQL query to set EMAIL = 'not available' for employees who belong to the 'Purchasing' department.
+Ans:-
+     update employees3
+     set email="not available"
+     where dept_id=(select dept_id 
+     from department3 where dept_name="Purchasing");
+
+
+Q7) Write an SQL query to update EMAIL = 'not available' and COMMISSION_PCT=0.10 for all employees.
+Ans:-
+     update employees3
+     set email="not available" ,commission_pct=0.10;
+
+
+Q8) Write an SQL query to increase salary by 2000 for employees working in department_id = 60.
+Ans:-
+     update employees3
+     set salary=salary+2000
+     where dept_id=60;
+     
+
+Q9) Write an SQL query to delete employees whose salary is less than 5000.
+Ans:-
+     delete from employees3
+     where salary<5000;
+
+
+Q10) Write an SQL query to insert one new employee record with your own suitable details (use a new employee_id).
+Ans:- insert into employees3
+      (emp_id,First_name,last_name,salary,email,commission_pct)
+      values(111, 'Dnish', 'Roy', 8000, 'Dnish.com', 0.10);
+
+
+Q11) Write an SQL query to change manager_id to 300 for all employees in department_id = 80.
+Ans:-
+     update employees3
+     set manager_id=300
+     where dept_id=80;
+
+
+Q12) Write an SQL query to delete the department record where department_id = 20 and observe
+     the error if employees exist in that department
+Ans:-
+     delete from department3
+     where dept_id=20;
+
+
+
+
+
+
+
+
+
+
+
